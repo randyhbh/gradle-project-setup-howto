@@ -1,13 +1,11 @@
 package org.example.product.tatooine
 
-import com.github.racc.tscg.TypesafeConfig
+import org.springframework.boot.context.properties.ConfigurationProperties
+import org.springframework.stereotype.Component
 
+@Component
+@ConfigurationProperties(prefix = "tatooine.module")
 class TatooineModuleConfig {
-    val val1: String? = null
-    val val2 = 0
-
-    @TypesafeConfig(value = "module.cfg")
-    fun provide(): TatooineModuleConfig {
-        return TatooineModuleConfig()
-    }
+    var val1: String? = null
+    var val2: Int = 0
 }
