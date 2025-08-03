@@ -8,6 +8,7 @@ dependencies {
     api(libs.poi)
     implementation(libs.commons.io)
     implementation(libs.poi.ooxml)
+    implementation(libs.spring.context)
 
     testImplementation(libs.junit.jupiter.api)
 
