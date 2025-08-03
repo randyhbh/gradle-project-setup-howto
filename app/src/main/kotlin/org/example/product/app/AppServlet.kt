@@ -7,11 +7,11 @@ import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RestController
 
 @RestController
-class AppServlet {
+class AppServlet(private val mainModule: MainModule) {
 
     @GetMapping("/")
     fun index(): String {
-        MainModule().run()
+        mainModule.run()
         val version =
             BufferedReader(
                     InputStreamReader(

@@ -1,27 +1,17 @@
 package org.example.product.app
 
-import com.google.inject.Guice
-import com.google.inject.servlet.SessionScoped
 import org.example.product.bespin.BespinModule
-import org.example.product.kamino.KaminoModule
-import org.example.product.kashyyyk.KashyyykModule
-import org.example.product.naboo.NabooModule
-import org.example.product.tatooine.TatooineModule
 import org.slf4j.LoggerFactory
+import org.springframework.context.annotation.Scope
+import org.springframework.stereotype.Service
 
-@SessionScoped
-class MainModule {
+@Service
+@Scope("session")
+class MainModule(private var bespinModule: BespinModule) {
 
     fun run() {
         LOGGER.info("Running application...")
-
-        BespinModule().doThings()
-        KaminoModule()
-        KashyyykModule()
-        NabooModule()
-        TatooineModule()
-
-        Guice.createInjector()
+        bespinModule.doThings().parse()
     }
 
     companion object {

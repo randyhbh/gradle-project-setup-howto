@@ -5,7 +5,6 @@ import com.fasterxml.jackson.core.JsonParser
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.datatype.jsonorg.JsonOrgModule
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule
-import com.google.common.collect.ImmutableList
 import com.google.common.collect.ImmutableSet
 import java.io.BufferedReader
 import java.io.InputStreamReader
@@ -14,17 +13,17 @@ import java.io.Writer
 import java.util.regex.Pattern
 import javax.activation.DataHandler
 import javax.activation.DataSource
-import javax.inject.Inject
 import javax.mail.internet.AddressException
 import javax.mail.internet.InternetAddress
 import javax.mail.util.ByteArrayDataSource
-import org.apache.http.client.fluent.Request
+import org.springframework.web.reactive.function.client.WebClient
 import org.json.JSONArray
-import org.opensaml.saml2.metadata.EntityDescriptor
 import org.reflections.Reflections
 import org.slf4j.LoggerFactory
+import org.springframework.stereotype.Service
 
 /** I am published and therefore I have Javadoc! */
+@Service
 class CoruscantModule {
     /** Does fancy stuff. */
     init {
@@ -33,10 +32,6 @@ class CoruscantModule {
             println(BufferedReader(InputStreamReader(hello)).readLine())
         }
     }
-
-    @get:Inject
-    val someRootEntityDescriptors: ImmutableList<EntityDescriptor>?
-        get() = null
 
     /**
      * @param mailAddress address to check
@@ -56,7 +51,9 @@ class CoruscantModule {
     }
 
     private fun createDataHandler(): DataHandler {
-        val request = Request.Get("url")
+        // Note: If HTTP functionality is needed, use WebClient:
+        // val webClient = WebClient.create()
+        // val response = webClient.get().uri("url").retrieve().bodyToMono(String::class.java).block()
         val dataSource: DataSource = ByteArrayDataSource("", "")
         return DataHandler(dataSource)
     }

@@ -4,7 +4,9 @@ import java.util.Collections
 import org.apache.jute.Utils
 import org.apache.solr.common.params.MapSolrParams
 import org.apache.solr.common.params.SolrParams
+import org.springframework.stereotype.Service
 
+@Service
 class NabooModule {
     constructor() {
         dive()
