@@ -31,8 +31,8 @@ class ConventionPluginTest {
         val p = GradleProject().withMinimalStructure()
         p.catalog("""
             [libraries]
-            resteasy-core = { module = "org.jboss.resteasy:resteasy-core", version = "4.7.6.Final" }
-            resteasy-jackson2-provider = { module = "org.jboss.resteasy:resteasy-jackson2-provider" }
+            spring-web = { module = "org.springframework:spring-web", version = "6.0.0" }
+            spring-webflux = { module = "org.springframework:spring-webflux" }
             guice = { module = "com.google.inject:guice", version = "5.1.0" }
         """.trimIndent())
         val buildFile = p.moduleBuildFile("""
@@ -41,17 +41,17 @@ class ConventionPluginTest {
             }
             
             dependencies {
-                implementation(libs.resteasy.jackson2.provider)
-                api(libs.resteasy.core)
+                implementation(libs.spring.webflux)
+                api(libs.spring.web)
                 implementation(libs.guice)
             }   
         """.trimIndent())
         p.file("module/src/main/java/foo/Bar.java", """
             package foo;
             public class Bar {
-                private org.jboss.resteasy.plugins.providers.jackson.ResteasyJackson2Provider a;
+                private org.springframework.web.reactive.function.client.WebClient a;
                 private com.google.inject.Guice b;
-                public org.jboss.resteasy.plugins.server.servlet.ResteasyBootstrap c;
+                public org.springframework.web.client.RestTemplate c;
             }
         """.trimIndent())
 
@@ -61,9 +61,9 @@ class ConventionPluginTest {
             plugins { id("org.example.gradle.component.library") }
             
             dependencies {
-                api(libs.resteasy.core)
+                api(libs.spring.web)
                 implementation(libs.guice)
-                implementation(libs.resteasy.jackson2.provider)
+                implementation(libs.spring.webflux)
             }
         """.trimIndent())
     }
@@ -73,8 +73,8 @@ class ConventionPluginTest {
         val p = GradleProject().withMinimalStructure()
         p.catalog("""
             [libraries]
-            resteasy-core = { module = "org.jboss.resteasy:resteasy-core", version = "4.7.6.Final" }
-            resteasy-jackson2-provider = { module = "org.jboss.resteasy:resteasy-jackson2-provider" }
+            spring-web = { module = "org.springframework:spring-web", version = "6.0.0" }
+            spring-webflux = { module = "org.springframework:spring-webflux" }
             guice = { module = "com.google.inject:guice", version = "5.1.0" }
         """.trimIndent())
         p.moduleBuildFile("""
@@ -83,15 +83,15 @@ class ConventionPluginTest {
             }
             
             dependencies {
-                implementation(libs.resteasy.jackson2.provider)
-                api(libs.resteasy.core)
+                implementation(libs.spring.webflux)
+                api(libs.spring.web)
                 implementation(libs.guice)
             }   
         """.trimIndent())
         p.file("module/src/main/java/foo/Bar.java", """
             package foo;
             public class Bar {
-                private org.jboss.resteasy.plugins.server.servlet.ResteasyBootstrap c;
+                private org.springframework.web.client.RestTemplate c;
             }
         """.trimIndent())
 
@@ -102,10 +102,10 @@ class ConventionPluginTest {
               implementation(libs.guice)
             
             Existing dependencies which should be modified to be as indicated:
-              implementation(libs.resteasy.core) (was api)
+              implementation(libs.spring.web) (was api)
             
             Dependencies which should be removed or changed to runtime-only:
-              runtimeOnly(libs.resteasy.jackson2.provider) (was implementation)
+              runtimeOnly(libs.spring.webflux) (was implementation)
         """.trimIndent())
     }
 

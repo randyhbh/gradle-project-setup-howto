@@ -11,7 +11,7 @@ class CoruscantModuleTest {
     @Test
     fun testCoruscantModule() {
         Assertions.assertThat(CoruscantModule()).isNotEqualTo(null)
-        CoruscantModuleTest::class.java.getResourceAsStream("testHello.txt").use { hello ->
+        this::class.java.getResourceAsStream("testHello.txt").use { hello ->
             val message = BufferedReader(InputStreamReader(hello)).readLine()
             Assertions.assertThat(message).isEqualTo("TEST HELLO!")
         }

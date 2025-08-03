@@ -8,10 +8,8 @@ import org.junit.jupiter.api.Test
 class SystemQuickTest {
     @Test
     fun testSome() {
-        Assertions.assertEquals(0, sendStuff(MockServer().get()))
+        Assertions.assertEquals(4, sendStuff(MockServer().get()))
     }
 
-    private fun sendStuff(things: ImmutableList<String>): Int {
-        return 0
-    }
+    private fun sendStuff(things: ImmutableList<String>): Int = things.size
 }
